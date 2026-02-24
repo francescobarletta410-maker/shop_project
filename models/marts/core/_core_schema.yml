@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_stores
+    description: >
+      Store dimension derived from visit data. Each store has one row
+      with its most recent non-null category and city.
+    columns:
+      - name: store_id
+        description: Primary key — unique store identifier
+        data_tests:
+          - unique
+          - not_null
+      - name: store_category
+        description: Store category (grocery, electro, fashion, pharmacy, etc.)
+        data_tests:
+          - not_null
+      - name: city
+        description: City where the store is located
+        data_tests:
+          - not_null
+
+  - name: dim_dates
+    description: >
+      Date dimension spanning the full range of observed visit dates.
+      Provides calendar attributes for time-based analytics.
+    columns:
+      - name: date_day
+        description: Primary key — calendar date
+        data_tests:
+          - unique
+          - not_null
+      - name: year
+        description: Calendar year
+      - name: quarter
+        description: Calendar quarter (1-4)
+      - name: month_number
+        description: Month number (1-12)
+      - name: day_of_month
+        description: Day of month (1-31)
+      - name: day_of_week_num
+        description: "Day of week number (1=Sunday, 7=Saturday)"
+      - name: day_name
+        description: Full day name (Monday, Tuesday, etc.)
+      - name: month_name
+        description: Full month name (January, February, etc.)
+      - name: week_of_year
+        description: ISO week number
+      - name: is_weekend
+        description: True for Saturday and Sunday
+
+  - name: fct_visits
+    description: >
+      Central fact table at visit-event grain. Includes data quality flags
+      so downstream consumers can filter by data confidence.
+    columns:
+      - name: visit_id
+        description: Primary key — unique visit identifier
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: Degenerate dimension — user identifier (nullable, no separate user dimension)
+      - name: store_id
+        description: Foreign key to dim_stores (nullable)
+      - name: visit_date
+        description: Foreign key to dim_dates
+      - name: visit_timestamp
+        description: Full timestamp of the visit
+      - name: duration_seconds
+        description: Visit duration in seconds
+      - name: hour_of_day
+        description: Hour of the visit (0-23)
+      - name: time_of_day_bucket
+        description: "Time bucket: morning / afternoon / evening / night"

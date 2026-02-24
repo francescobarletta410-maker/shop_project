@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: mart_store_performance
+    description: >
+      Monthly store performance metrics.
+      Answers: "Which stores or categories are most visited in a given period?"
+    columns:
+      - name: store_id
+        description: Store identifier
+        data_tests:
+          - not_null
+      - name: store_category
+        description: Store category
+      - name: city
+        description: Store city
+      - name: visit_month
+        description: Truncated month of the aggregation period
+      - name: total_visits
+        description: Total visit count for the store in the month
+      - name: unique_visitors
+        description: Count of distinct users who visited
+      - name: avg_duration_s
+        description: Average visit duration in seconds
+      - name: total_duration_s
+        description: Sum of all visit durations in seconds
+      - name: visits_per_user
+        description: Average visits per unique visitor
+
+  - name: mart_user_journeys
+    description: >
+      User journey analytics — frequency, recency, store diversity, and segmentation.
+      Answers: "What does a typical user journey look like?"
+    columns:
+      - name: user_id
+        description: User identifier
+        data_tests:
+          - unique
+          - not_null
+      - name: total_visits
+        description: Lifetime visit count
+      - name: stores_visited
+        description: Unique stores visited
+      - name: categories_explored
+        description: Unique store categories explored
+      - name: cities_visited
+        description: Unique cities visited
+      - name: first_visit_date
+        description: Date of the user's earliest recorded visit
+      - name: last_visit_date
+        description: Date of the user's most recent visit
+      - name: active_span_days
+        description: Days between first and last visit
+      - name: days_since_last_visit
+        description: Recency — days since last visit (from today)
+      - name: avg_duration_s
+        description: Average visit duration
+      - name: visits_per_day
+        description: Visit frequency over the active span
+      - name: user_segment
+        description: "Behavioral segment: power_user / regular / casual / dormant / new"
+        data_tests:
+          - accepted_values:
+              values: ['power_user', 'regular', 'casual', 'dormant', 'new']
+
+  - name: mart_hourly_patterns
+    description: >
+      City × hour × category visit patterns including weekend vs weekday splits.
+      Answers: "How does visit behavior differ across cities or time of day?"
+    columns:
+      - name: city
+        description: City name
+      - name: store_category
+        description: Store category
+      - name: hour_of_day
+        description: Hour of day (0-23)
+      - name: time_of_day_bucket
+        description: "Time bucket: morning / afternoon / evening / night"
+      - name: day_name
+        description: Day of the week
+      - name: is_weekend
+        description: Whether the day is a weekend
+      - name: total_visits
+        description: Visit count for this combination
+      - name: unique_visitors
+        description: Distinct visitor count
+      - name: stores_visited
+        description: Distinct stores visited
+      - name: avg_duration_s
+        description: Average visit duration in seconds

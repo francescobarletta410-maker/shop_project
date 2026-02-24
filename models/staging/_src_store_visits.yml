@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: raw_store_visits
+        description: Raw store visit records loaded by the Python notebook.
+        columns:
+          - name: visit_id
+          - name: user_id
+          - name: store_id
+          - name: store_cat
+          - name: city
+          - name: timestamp
+          - name: duration_s

@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_store_visits
+    description: >
+      Cleaned and deduplicated store visit records.
+      Applies: deduplication on visit_id, standardization of city/category,
+      type casting, derived time fields, and data quality flags.
+    columns:
+      - name: visit_id
+        description: Unique visit identifier (deduplicated)
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: User identifier (may be null — flagged by is_missing_user)
+
+      - name: store_id
+        description: Store identifier (may be null — flagged by is_missing_store)
+
+      - name: store_category
+        description: Standardized store category (lowercase)
+
+      - name: city
+        description: Standardized city name (title case, trimmed)
+        data_tests:
+          - not_null
+
+      - name: visit_timestamp
+        description: Parsed visit timestamp
+        data_tests:
+          - not_null
+
+      - name: duration_seconds
+        description: Visit duration in seconds (may be invalid — see flags)
+
+      - name: visit_date
+        description: Date extracted from visit_timestamp
+
+      - name: hour_of_day
+        description: Hour (0-23) extracted from visit_timestamp
+
+      - name: time_of_day_bucket
+        description: "Time bucket: morning / afternoon / evening / night"
+        data_tests:
+          - accepted_values:
+              values: ['morning', 'afternoon', 'evening', 'night']
+
+      - name: is_missing_user
+        description: True when user_id is null or empty
+
+      - name: is_missing_store
+        description: True when store_id is null or empty
+
+      - name: is_missing_category
+        description: True when store_cat is null or empty
+
+      - name: is_invalid_duration
+        description: True when duration_s is null, zero, or negative
+
+      - name: is_outlier_duration
+        description: True when duration_s exceeds 3600 seconds (1 hour)
