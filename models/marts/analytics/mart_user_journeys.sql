@@ -23,15 +23,7 @@ with visit_stats as (
                                                 as active_span_days,
         datediff(current_date(), max(f.visit_date))
                                                 as days_since_last_visit,
-        round(avg(f.duration_seconds), 1)       as avg_duration_s,
-            round(
-            count(*) 
-            / 
-                 count(*)  / (datediff(max(f.visit_date), min(f.visit_date)) + 1)
-            
-            ,
-            1
-        )                                       as visits_per_day
+        round(avg(f.duration_seconds), 1)       as avg_duration_s
 
     from {{ ref('fct_visits') }}  f
     join {{ ref('dim_stores') }}  s using (store_id)
@@ -45,6 +37,8 @@ with visit_stats as (
 
 select
     *,
+    -- Include both the first and last visit dates, even for single-day histories.
+    round(1.0 * total_visits / (active_span_days + 1), 1) as visits_per_day,
     case
         when total_visits >= 10 and days_since_last_visit <= 7  then 'power_user'
         when total_visits >= 5  and days_since_last_visit <= 14 then 'regular'

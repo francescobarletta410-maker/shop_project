@@ -1,6 +1,6 @@
 # Shop Project
 
-A dbt project that models **physical store visit data** on Databricks, transforming raw visit logs into analytics-ready tables for store performance, user journey segmentation, and temporal pattern analysis.
+This personal portfolio project uses **Databricks, dbt Core and Python** to turn retail visit logs into data models for comparing stores, segmenting visitors and identifying peak hours.
 
 ## Architecture
 
@@ -100,4 +100,4 @@ shop_project/
 
 ## License
 
-Internal project — not licensed for public distribution.
+This repository is public for portfolio review. No license for redistribution is granted.
